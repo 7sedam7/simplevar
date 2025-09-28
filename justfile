@@ -25,7 +25,6 @@ alias bar := build-and-run-app
 image_rebuild image=IMAGE_NAME:
     docker image rm tests-app || true
     docker image rm {{ image }} || true
-    # just dbreset
 
     # SET kifla.dev registry
     docker buildx build --platform linux/amd64 -t {{ IMAGE_NAME }} .
