@@ -1,0 +1,23 @@
+[package]
+name = "simplevar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8.4", features = ["macros"] }
+tokio = { version = "1.47.1", features = ["full"] }
+tokio-cron-scheduler = "0.14.0"
+uuid = { version = "1.18.0", features = ["v4", "serde"] }
+tracing = { version = "0.1.41", features = ["max_level_trace", "release_max_level_trace"] }
+tracing-subscriber = "0.3.20"
+parking_lot = "0.12.4"
+chrono = { version = "0.4.41" }
+ahash = "0.8.12"
+
+[profile.release]
+# Optimize for size and performance
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
